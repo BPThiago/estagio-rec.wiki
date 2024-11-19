@@ -45,9 +45,10 @@ Controllers[Controllers<br>AlunoController<br>OrientadorController<br>EmpresaCon
         class Controllers,Models,Repository,Context,InMemoryDB module
     end
 ```
-# Descrição do diagrama: 
+### Descrição do Diagrama: 
 #### Este diagrama representa uma aplicação baseada no padrão MVC, com controllers para gerenciar as entidades Aluno, Orientador, Empresa e Estágio. Cada controller interage com um repositório correspondente para realizar operações CRUD e utiliza DTOs para transporte de dados. O AlunoController usa o IAlunoRepository e o AlunoDTO, o OrientadorController usa o IOrientadorRepository e o OrientadorDTO, e assim por diante. O EstagioController gerencia relações entre todas as entidades, utilizando múltiplos repositórios e o EstagioDTO para operações específicas. O diagrama também destaca o mapeamento direto dos DTOs para suas respectivas entidades de domínio.
-# Diagrama de Classes por Camada 🚧 Adicionar descrições 
+
+# Diagrama de Classes por Camada
 
 ### Controller e DTO Layer
 ```mermaid
@@ -130,6 +131,8 @@ classDiagram
         +SituacaoEnum Situacao
     }
 ```
+### Descrição do Diagrama:
+#### O diagrama ilustra a camada de controllers e DTOs de uma aplicação estruturada em torno das entidades Aluno, Orientador, Empresa e Estágio. Cada entidade tem um controller dedicado que realiza operações de CRUD usando interfaces de repositórios (ex.: `IAlunoRepository`) para acesso aos dados e DTOs (ex.: `AlunoDTO`) para transporte de informações. Os DTOs são mapeados para suas respectivas entidades de domínio, como Aluno e Estágio, garantindo a transformação dos dados de entrada no formato interno da aplicação. O EstagioController apresenta dependências adicionais, pois integra dados de alunos, orientadores e empresas, refletindo a complexidade da gestão de estágios. A estrutura promove organização, reutilização de código e separação de responsabilidades.
 
 ### Model Layer
 ```mermaid
@@ -180,6 +183,8 @@ classDiagram
         +DbSet<Estagio> Estagios
     }
 ```
+### Descrição do Diagrama:
+#### O diagrama representa o modelo de domínio de uma aplicação, com relações entre as entidades Aluno, Orientador, Empresa e Estágio, gerenciadas pelo contexto de dados AppDbContext. Cada aluno, orientador e empresa pode estar associado a múltiplos estágios, enquanto cada estágio está vinculado a exatamente um aluno, orientador e empresa. O AppDbContext contém os conjuntos de dados (DbSet) que representam as tabelas no banco de dados para cada entidade. As classes incluem atributos que refletem as propriedades das entidades, como Nome e Matricula para Aluno, e dtInicio e Situacao para Estágio. Essa estrutura organiza os relacionamentos e facilita a persistência e manipulação de dados na aplicação.
 
 ### Repository Layer
 ```mermaid
@@ -265,3 +270,5 @@ classDiagram
         +DeletarAsync(int) Task
     }
 ```
+### Descrição do Diagrama
+#### O diagrama descreve a camada de repositórios de uma aplicação, que implementa o padrão Repository para gerenciar o acesso a dados das entidades Aluno, Orientador, Empresa e Estágio. Cada repositório (ex.: AlunoRepository) implementa uma interface correspondente (ex.: IAlunoRepository), garantindo a padronização das operações CRUD assíncronas, como ObterPorIdAsync e AdicionarAsync. Todos os repositórios dependem do AppDbContext para realizar a persistência de dados no banco, representando as operações em nível de infraestrutura. Essa estrutura abstrai a lógica de acesso a dados, promovendo flexibilidade e isolamento entre as camadas de domínio e persistência.
