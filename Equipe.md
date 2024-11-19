@@ -2,7 +2,7 @@
 
 | Nome | Papel |
 |:----:|:----:|
+|Matheus Caldas|Scrum Master|
 |Caio Lessa|Dev Pleno|
 |Marcos Vinícius|Dev Pleno|
-|Matheus Caldas|Full Stack Pleno|
 |Thiago Borges|Dev Júnior|
