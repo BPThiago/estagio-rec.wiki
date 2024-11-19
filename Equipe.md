@@ -1,5 +1,3 @@
-# Equipe
-
 | Nome | Papel |
 |:----:|:----:|
 |Matheus Caldas|Scrum Master|
