@@ -6,8 +6,6 @@ Dentre algumas das bibliotecas utilizadas, estão:
 * Bogus: Biblioteca utilizada para geração de dados falsos, seguindo a estrutura real da REC, para os propósitos deste trabalho;
 * Google API: Retorno de dados previamente cadastrados na planilha.
 
-# Diagrama de Projeto 🚧 Adicionar descrições 
-
 ```mermaid
 graph TB
     subgraph "API REC"
@@ -47,7 +45,8 @@ Controllers[Controllers<br>AlunoController<br>OrientadorController<br>EmpresaCon
         class Controllers,Models,Repository,Context,InMemoryDB module
     end
 ```
-
+# Descrição do diagrama: 
+#### Este diagrama representa uma aplicação baseada no padrão MVC, com controllers para gerenciar as entidades Aluno, Orientador, Empresa e Estágio. Cada controller interage com um repositório correspondente para realizar operações CRUD e utiliza DTOs para transporte de dados. O AlunoController usa o IAlunoRepository e o AlunoDTO, o OrientadorController usa o IOrientadorRepository e o OrientadorDTO, e assim por diante. O EstagioController gerencia relações entre todas as entidades, utilizando múltiplos repositórios e o EstagioDTO para operações específicas. O diagrama também destaca o mapeamento direto dos DTOs para suas respectivas entidades de domínio.
 # Diagrama de Classes por Camada 🚧 Adicionar descrições 
 
 ### Controller e DTO Layer
